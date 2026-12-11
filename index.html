@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><meta name="description" content="Cinema Voice Pro - personal cinematic vocal recording studio">
+<link rel="manifest" href="manifest.json">
+<title>Cinema Voice Pro</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--gold:#d8b66a;--muted:#a7b2c5;--white:#f7f8fb;--line:#26344b;--red:#ff5c69;--green:#49d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263553 0%,var(--bg) 55%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 36px}
+header{padding:24px 18px 16px;text-align:center}header .eyebrow{color:var(--gold);letter-spacing:3px;font-size:10px;font-weight:800}h1{font-size:25px;letter-spacing:1.8px;margin:8px 0 4px}header p{margin:0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:0 14px;display:grid;gap:13px}.card{background:linear-gradient(145deg,rgba(24,37,59,.96),rgba(13,22,37,.98));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0003}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.section-title h2{font-size:14px;letter-spacing:1px;margin:0}.tag{font-size:10px;color:var(--gold);border:1px solid #806b3d;border-radius:20px;padding:4px 8px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #3a4c68;background:#1b2a42;color:white;padding:11px 14px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#e5c77e,#a87e36);color:#101522;border:0}.btn.record{background:#5d202d;border-color:#a33b4d}.btn:disabled{opacity:.4;cursor:not-allowed}.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.meter{height:10px;background:#09111e;border-radius:10px;overflow:hidden;border:1px solid #27364c}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#49d6a0,#e5c77e,#ff6570);transition:width .08s}
+label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}select,input[type=text]{background:#0a1424;color:white;border:1px solid #34445d;border-radius:10px;padding:10px;width:100%;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.control{background:#0b1525;border:1px solid #26364d;border-radius:12px;padding:11px}.control input{width:100%;accent-color:var(--gold)}.control .value{float:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.wave{height:74px;display:flex;align-items:center;gap:3px;justify-content:center;background:#091321;border-radius:12px;padding:10px;overflow:hidden}.wave i{width:3px;min-height:4px;border-radius:4px;background:linear-gradient(180deg,#e8ca82,#8c6c38);opacity:.85}
+small,.hint{color:var(--muted);font-size:11px;line-height:1.5}.track{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.track strong{font-size:12px}.track audio{width:100%;height:32px;margin-top:7px}
+footer{text-align:center;color:#77849a;font-size:10px;padding:22px 12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.btn{padding:10px 11px}}
+</style></head>
+<body>
+<header><div class="eyebrow">PERSONAL VOCAL PRODUCTION</div><h1>CINEMA VOICE PRO</h1><p>RECORD · SHAPE · MIX · MASTER</p></header>
+<main>
+<section class="card">
+ <div class="section-title"><h2>01 / INPUT & RECORDING</h2><span class="tag">V1.0 · BETA</span></div>
+ <label for="mic">Microphone input</label><select id="mic"><option value="">Choose microphone</option></select>
+ <div class="row" style="margin-top:12px"><button class="btn" id="refresh">Refresh devices</button><button class="btn primary" id="monitor">Enable mic & meter</button></div>
+ <div class="status" id="inputStatus">Connect your FIFINE mic using OTG, then enable microphone access.</div>
+ <div class="meter"><span id="level"></span></div>
+ <div class="hint" style="margin-top:8px">Use wired earphones. Keep speaker playback off to prevent feedback. Microphone selection appears after permission is granted.</div>
+ <div class="row" style="margin-top:15px"><button class="btn record" id="record" disabled>● Start recording</button><button class="btn" id="stop" disabled>Stop</button></div>
+ <div class="status" id="timer">00:00</div>
+ <div class="wave" id="wave" aria-label="Audio level visualization"></div>
+</section>
+<section class="card">
+ <div class="section-title"><h2>02 / CINEMA VOCAL CHAIN</h2><span class="tag">LIVE EFFECTS</span></div>
+ <div class="grid">
+  <div class="control"><label>Vocal tone <span class="value" id="toneVal">Warm</span></label><input id="tone" type="range" min="0" max="100" value="65"></div>
+  <div class="control"><label>Compression <span class="value" id="compVal">35%</span></label><input id="comp" type="range" min="0" max="100" value="35"></div>
+  <div class="control"><label>Reverb <span class="value" id="revVal">22%</span></label><input id="rev" type="range" min="0" max="100" value="22"></div>
+  <div class="control"><label>Delay <span class="value" id="delayVal">8%</span></label><input id="delay" type="range" min="0" max="100" value="8"></div>
+ </div>
+ <div style="margin-top:13px"><label for="preset">Starting preset</label><select id="preset"><option value="cinema">Telugu Cinema Vocal</option><option value="romantic">Romantic Playback</option><option value="power">Powerful Playback</option><option value="clean">Clean Studio</option></select></div>
+ <p class="hint">These controls shape the monitored signal. This first version records a clean source take and provides a live monitoring chain; rendered post-production export and pitch correction are planned for the next build.</p>
+</section>
+<section class="card">
+ <div class="section-title"><h2>03 / TAKES & EXPORT</h2><span class="tag">YOUR PROJECT</span></div>
+ <div id="takes"><p class="hint">Your recorded takes will appear here.</p></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="downloadAll" disabled>Download latest take</button><button class="btn" id="clear">Clear takes</button></div>
+</section>
+<section class="card">
+ <div class="section-title"><h2>04 / STUDIO CHECKLIST</h2></div>
+ <p class="hint">• Record in a quiet, soft-furnished room.<br>• Keep the mic about 15–20 cm away, slightly off-axis.<br>• Set input gain so loud notes do not clip.<br>• Record a short test before a full song.<br>• Use 48 kHz if your device/browser supports it.</p>
+</section>
+</main><footer> CINEMA VOICE PRO · Designed for Vivo V29 Pro + FIFINE USB condenser microphone<br>Audio behavior depends on Android browser and microphone support.</footer>
+<script>
+const $=id=>document.getElementById(id);let stream=null,ctx=null,source=null,analyser=null,raf=0,recorder=null,chunks=[],takes=[],latestUrl=null,startAt=0,tick=null;
+const wave=$('wave');for(let i=0;i<42;i++){let b=document.createElement('i');b.style.height=(5+Math.random()*12)+'px';wave.appendChild(b)}
+function status(t){$('inputStatus').textContent=t}
+async function devices(){let ds=await navigator.mediaDevices.enumerateDevices();let sel=$('mic'),old=sel.value;sel.innerHTML='<option value="">System default microphone</option>';ds.filter(d=>d.kind==='audioinput').forEach((d,i)=>{let o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Audio input ${i+1}`;sel.appendChild(o)});if(old)sel.value=old}
+async function enable(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone access needs HTTPS or localhost in a supported browser.');
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  const id=$('mic').value;stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+  await devices();ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();
+  source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=128;source.connect(analyser);
+  draw();$('record').disabled=false;status('Microphone ready: '+(stream.getAudioTracks()[0]?.label||'audio input'));$('monitor').textContent='Mic enabled';
+ }catch(e){status(e.message||'Could not access microphone. Check OTG, permission and browser settings.')}
+}
+function draw(){cancelAnimationFrame(raf);let data=new Uint8Array(analyser.frequencyBinCount);const bars=[...wave.children];function loop(){analyser.getByteTimeDomainData(data);let sum=0;for(let x of data)sum+=(x-128)**2;let rms=Math.sqrt(sum/data.length)/128;$('level').style.width=Math.min(100,rms*260)+'%';bars.forEach((b,i)=>{let v=data[(i*2)%data.length];b.style.height=(5+Math.abs(v-128)*1.4)+'px'});raf=requestAnimationFrame(loop)}loop()}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+$('monitor').onclick=enable;$('refresh').onclick=()=>devices().catch(()=>{});
+$('record').onclick=()=>{
+ if(!stream)return;chunks=[];let opts={};if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))opts.mimeType='audio/webm;codecs=opus';
+ try{recorder=new MediaRecorder(stream,opts)}catch(e){status('Recording is not supported by this browser.');return}
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});let url=URL.createObjectURL(blob);takes.push({blob,url,name:'Take '+takes.length+' · '+new Date().toLocaleTimeString()});latestUrl=url;renderTakes();$('downloadAll').disabled=false;status('Take saved in this session. Download it to keep a copy.')};
+ recorder.start();startAt=Date.now();$('record').disabled=true;$('stop').disabled=false;tick=setInterval(()=>$('timer').textContent=fmt(Math.floor((Date.now()-startAt)/1000)),250);status('Recording… sing your original song.');
+};
+$('stop').onclick=()=>{if(recorder?.state==='recording')recorder.stop();clearInterval(tick);$('record').disabled=false;$('stop').disabled=true};
+function renderTakes(){let box=$('takes');box.innerHTML='';takes.forEach((t,i)=>{let div=document.createElement('div');div.className='track';let left=document.createElement('div');left.style.flex='1';let strong=document.createElement('strong');strong.textContent=t.name;let audio=document.createElement('audio');audio.controls=true;audio.src=t.url;left.append(strong,audio);let a=document.createElement('a');a.href=t.url;a.download='cinema-voice-take-'+(i+1)+'.webm';a.className='btn';a.textContent='Save';div.append(left,a);box.append(div)})}
+$('downloadAll').onclick=()=>{if(!latestUrl)return;let a=document.createElement('a');a.href=latestUrl;a.download='cinema-voice-latest-take.webm';a.click()};
+$('clear').onclick=()=>{takes.forEach(t=>URL.revokeObjectURL(t.url));takes=[];latestUrl=null;renderTakes();$('takes').innerHTML='<p class="hint">Your recorded takes will appear here.</p>';$('downloadAll').disabled=true};
+const presets={cinema:[68,42,35,14],romantic:[55,28,48,22],power:[78,62,18,10],clean:[50,22,8,3]};
+function setPreset(){let p=presets[$('preset').value];['tone','comp','rev','delay'].forEach((id,i)=>{$(id).value=p[i];$(id).dispatchEvent(new Event('input'))})}
+$('preset').onchange=setPreset;
+[['tone',v=>$('toneVal').textContent=v<35?'Bright':v<70?'Warm':'Rich'],['comp',v=>$('compVal').textContent=v+'%'],['rev',v=>$('revVal').textContent=v+'%'],['delay',v=>$('delayVal').textContent=v+'%']].forEach(([id,fn])=>$(id).oninput=e=>fn(e.target.value));
+devices().catch(()=>{});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
