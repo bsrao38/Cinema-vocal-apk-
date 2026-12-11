@@ -1,23 +1,21 @@
-CINEMA VOICE PRO — V1.0 BETA
+CINEMA VOICE PRO V2.0
 
-Included:
-- Android-friendly responsive studio interface
-- Microphone permission and audio input selection
-- Live input level meter
-- Original vocal recording with MediaRecorder
-- Playback and download of individual takes
-- Cinema / Romantic / Powerful / Clean preset controls
-- PWA manifest and service worker starter
+Upload index.html, manifest.json and sw.js to the ROOT of your existing GitHub Pages repository.
+Commit changes to the main branch. Then wait for GitHub Pages to redeploy and reload the website in Chrome.
 
-Important V1 limitations:
-- The first version records a clean microphone take. The tone/reverb/delay controls are UI preset controls, not yet rendered into the exported recording.
-- No AI pitch correction, multitrack mixing, instrumental import, or mastered WAV export yet.
-- For microphone access and PWA installation, deploy over HTTPS (for example GitHub Pages). Open in Chrome on Android.
-- Connect FIFINE through OTG before opening the app; grant microphone permission. Use wired earphones to avoid feedback.
+V2 features:
+- Web Audio API live processing chain: low shelf, presence EQ, air EQ, compressor, convolution reverb, delay/feedback, master level.
+- Records the processed audio graph (not only the raw mic).
+- Optional instrumental file playback mixed into the recording.
+- Session takes with playback/download.
+- PCM WAV conversion/export from the processed recording.
+- Responsive mobile UI and PWA starter files.
 
-Next build priorities:
-1. Real-time effects routed to monitoring and recording
-2. Multitrack instrumental import and vocal alignment
-3. Offline render/export (WAV + MP3)
-4. Pitch correction and mastering chain
-5. Android APK wrapper after PWA testing.
+Important:
+- Must be served over HTTPS (GitHub Pages is HTTPS).
+- Android Chrome + Web Audio/MediaRecorder support required.
+- Grant microphone permission. Connect FIFINE using OTG before enabling mic.
+- Use wired earphones. Avoid monitoring through phone speaker to prevent feedback.
+- Recording is browser-dependent. MP3 export, pitch correction, multitrack editing and professional mastering limiter are not included yet.
+- The WAV file is a PCM conversion of the processed browser recording; it is not a loudness-normalized commercial master.
+- Effects settings are starting points. Adjust for your voice, room and microphone; excessive reverb/compression may reduce clarity.
