@@ -1,21 +1,18 @@
-CINEMA VOICE PRO V2.0
+CINEMA VOICE PRO V2.1 — PLAYBACK REPAIR
 
-Upload index.html, manifest.json and sw.js to the ROOT of your existing GitHub Pages repository.
-Commit changes to the main branch. Then wait for GitHub Pages to redeploy and reload the website in Chrome.
+Upload/replace these three files in the ROOT of your GitHub Pages repository:
+- index.html
+- manifest.json
+- sw.js
 
-V2 features:
-- Web Audio API live processing chain: low shelf, presence EQ, air EQ, compressor, convolution reverb, delay/feedback, master level.
-- Records the processed audio graph (not only the raw mic).
-- Optional instrumental file playback mixed into the recording.
-- Session takes with playback/download.
-- PCM WAV conversion/export from the processed recording.
-- Responsive mobile UI and PWA starter files.
+Commit to main and wait for Pages deployment. Reload the site in Chrome. If the old version remains cached, close the installed PWA/tab, reopen the HTTPS site, and reload.
 
-Important:
-- Must be served over HTTPS (GitHub Pages is HTTPS).
-- Android Chrome + Web Audio/MediaRecorder support required.
-- Grant microphone permission. Connect FIFINE using OTG before enabling mic.
-- Use wired earphones. Avoid monitoring through phone speaker to prevent feedback.
-- Recording is browser-dependent. MP3 export, pitch correction, multitrack editing and professional mastering limiter are not included yet.
-- The WAV file is a PCM conversion of the processed browser recording; it is not a loudness-normalized commercial master.
-- Effects settings are starting points. Adjust for your voice, room and microphone; excessive reverb/compression may reduce clarity.
+Playback repair:
+- Every take now has a dedicated "Play take (Web Audio)" button.
+- The app decodes the recorded audio into an AudioBuffer and plays it through the Web Audio output, independent of the native HTML audio player.
+- The standard browser audio player and Download take remain available.
+- If the audio cannot decode in the browser, download the take and open it in the phone's music player.
+
+Other V2 features remain: live EQ, compressor, convolution reverb, delay, instrumental playback mixed into recording, processed recording and WAV export.
+
+Use wired earphones. Check phone media volume and Bluetooth output route. Browser microphone/audio playback requires HTTPS and user interaction.
